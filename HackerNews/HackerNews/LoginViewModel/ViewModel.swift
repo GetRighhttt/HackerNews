@@ -9,45 +9,35 @@ import Foundation
 import SwiftUI
 
 
+/// Drives the login demo with local sample credentials.
 class ViewModel: ObservableObject {
     
-    @AppStorage("AUTH_KEY") var authenticated = false {// key to be stored by userdefaults
-        willSet {// tells program object will change - same as @Published annotation
+    @AppStorage("AUTH_KEY") var authenticated = false {
+        // Notify observers when the stored login state changes.
+        willSet {
             objectWillChange.send()
         }
     }
     
-    @AppStorage("USER_KEY") var username = "" // key for program remembers username upon logout
+    @AppStorage("USER_KEY") var username = ""
     @Published var password = ""
     @Published var invalid: Bool = false
-    
-    /*
-     What the user has to type in to be validated.
-     */
+
     private var sampleUser = "username"
     private var samplePassword = "password"
-    
-    /*
-     Init block for when the view model is first created.
-     */
+
     init() {
         print("Currently logged on: \(authenticated)")
         print("Current User: \(username)")
     }
-    
-    /*
-     Method to toggle the authentication.
-     */
+
     func adjustAuthentication() {
         self.password = ""
         withAnimation {
-            authenticated.toggle() // turns to true and false
+            authenticated.toggle()
         }
     }
-    
-    /*
-     Method to check if username and password is correct.
-     */
+
     func authenticate() {
         guard self.username.lowercased() == sampleUser else {
             self.invalid = true
@@ -58,20 +48,13 @@ class ViewModel: ObservableObject {
             self.invalid = true
             return
         }
-        // toggle accordingly to information
         adjustAuthentication()
     }
-    
-    /*
-     What the toggle does when logged out.
-     */
+
     func logOut() {
         adjustAuthentication()
     }
-    
-    /*
-     For the buttons that don't do anything for this example.
-     */
+
     func buttonsNotUsed() {
         print("Add some code!")
     }

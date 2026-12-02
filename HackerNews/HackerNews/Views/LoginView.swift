@@ -13,19 +13,11 @@ struct LoginView: View {
     @State private var showAlert = false
     
     var body: some View {
-        
-        /*
-         Checks wether or not the user is aunthenticated.
-         Displays the screen based on the boolean variable.
-         */
         if viewModel.authenticated {
             ContentView()
         } else {
-            /*
-             If user is validated, this stack shows.
-             */
             ZStack {
-                Color("BrownTint").ignoresSafeArea(.all, edges: .all) // bg
+                Color("BrownTint").ignoresSafeArea(.all, edges: .all)
                 
                 VStack(spacing: 20) {
                     Text("Hacker News")
@@ -62,7 +54,7 @@ struct LoginView: View {
                             .cornerRadius(10)
                             .shadow(radius: 5)
                             .textInputAutocapitalization(.never)
-                            .privacySensitive() // very important
+                            .privacySensitive()
                         
                         HStack {
                             Spacer()
@@ -78,16 +70,16 @@ struct LoginView: View {
                             
                             Spacer()
                             
-                        } // alert dialog box demo below
+                        }
                         .alert(isPresented: $showAlert) {
                             Alert(
                                 title: Text("Forgot Password:"),
                                 message: Text("A link has been sent to your email."),
-                                primaryButton: .default( // blue outline
+                                primaryButton: .default(
                                     Text("Resend"),
                                     action: viewModel.buttonsNotUsed
                                                        ),
-                                secondaryButton: .destructive( // red outline
+                                secondaryButton: .destructive(
                                     Text("Dismiss"),
                                     action: viewModel.buttonsNotUsed
                                                              )
@@ -110,7 +102,7 @@ struct LoginView: View {
                 .alert("Access Denied", isPresented: $viewModel.invalid) {
                     Button("Dismiss", action: viewModel.buttonsNotUsed)
                 }
-            } // animation. The best way to do it!
+            }
             .transition(.scale)
         }
     }

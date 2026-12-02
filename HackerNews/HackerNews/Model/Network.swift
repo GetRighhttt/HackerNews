@@ -16,6 +16,7 @@ final class NewsFeed: ObservableObject {
     @Published private(set) var isLoadingMore = false
     @Published private(set) var didFailLoadingMore = false
 
+    // A refresh invalidates results from older page requests.
     private var refreshRevision = 0
     private var automaticallyRequestedPage: Int?
     private let session: URLSession
@@ -48,6 +49,7 @@ final class NewsFeed: ObservableObject {
         }
     }
 
+    /// Attempts each page once automatically. After failure, the user retries.
     func loadMore(automatically: Bool = false) async {
         guard let nextPage, !isLoading, !isLoadingMore else { return }
         if automatically {
