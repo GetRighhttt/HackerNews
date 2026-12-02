@@ -79,12 +79,7 @@ struct ContentView: View {
 
     private var masthead: some View {
         HStack(spacing: 12) {
-            Image(systemName: "text.alignleft")
-                .font(.headline.weight(.heavy))
-                .frame(width: 32, height: 32)
-                .foregroundStyle(.black)
-                .background(Color(red: 1, green: 0.49, blue: 0.24), in: RoundedRectangle(cornerRadius: 6))
-                .accessibilityHidden(true)
+            HackerNewsMark(size: 32)
 
             Text("Hacker News")
                 .font(.system(.title2, design: .default, weight: .black))

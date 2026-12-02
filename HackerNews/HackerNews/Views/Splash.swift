@@ -8,53 +8,59 @@
 import SwiftUI
 
 struct Splash: View {
-    
-    /*
-     Tells wether splashscreen is active or not
-     */
-    @State private var isActive = false
-    @State private var size = 0.8
-    @State private var opacity = 0.5
-    @State private var isRotated = false
-    
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var isVisible = true
+
     var body: some View {
-        if isActive {
-            LoginView()
-        } else {
-            ZStack {
-                Color("BrownTint").ignoresSafeArea()
-                VStack {
-                    VStack {
-                        Image(systemName: "newspaper")
-                            .font(.system(size: 40))
-                            .foregroundColor(Color("Beige"))
+        ZStack {
+            ContentView()
+                .allowsHitTesting(!isVisible)
+                .accessibilityHidden(isVisible)
+
+            if isVisible {
+                ZStack {
+                    (colorScheme == .dark ? Color(white: 0.11) : Color(red: 0.98, green: 0.96, blue: 0.92))
+                        .ignoresSafeArea()
+
+                    VStack(spacing: 16) {
+                        HackerNewsMark(size: 64)
+                            .padding(12)
+                            .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: 20))
+                        Text("Hacker News")
+                            .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                     }
-                    .scaleEffect(size)
-                    .opacity(opacity)
-                    .onAppear {
-                        withAnimation(.easeIn(duration: 0.9)) {
-                            self.size = 2.8
-                            self.opacity = 1.0
-                        }
-                    }
+                    .padding(24)
                 }
-                .onAppear {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                        withAnimation(.easeOut(duration: 0.8)) {
-                            self.isActive = true
-                        }
-                        self.isActive = true
+                .transition(reduceMotion ? .identity : .opacity)
+                .zIndex(1)
+                .task {
+                    do {
+                        try await Task.sleep(for: .milliseconds(800))
+                    } catch {
+                        return
+                    }
+
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                        isVisible = false
                     }
                 }
             }
-            
         }
-        
     }
 }
 
-struct Splash_Previews: PreviewProvider {
-    static var previews: some View {
-        Splash()
+struct HackerNewsMark: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image(systemName: "text.alignleft")
+            .font(.system(size: size * 0.53, weight: .heavy))
+            .frame(width: size, height: size)
+            .foregroundStyle(.black)
+            .background(Color(red: 1, green: 0.49, blue: 0.24),
+                        in: RoundedRectangle(cornerRadius: size * 0.19))
+            .accessibilityHidden(true)
     }
 }

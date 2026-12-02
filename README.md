@@ -6,7 +6,7 @@ A SwiftUI reader for the public Hacker News front page. Pull down to refresh, ta
 
 ## Revisiting the app
 
-I built this project in 2022 to practice SwiftUI lists, networking, and animation. The original app used a demo login and a list of titles and scores. When I came back to it, I wanted to get from launch to a story faster, so I made the public front page the first screen.
+I built this project in 2022 to practice SwiftUI lists, networking, and animation. The original app used a demo login and a list of titles and scores. When I came back to it, I wanted to get from launch to a story faster. The app now opens the public front page after a brief splash.
 
 | Before the redesign | After the redesign |
 | :---: | :---: |
