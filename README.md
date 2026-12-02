@@ -10,7 +10,7 @@ I built this project in 2022 to practice SwiftUI lists, networking, and animatio
 
 | Before the redesign | After the redesign |
 | :---: | :---: |
-| ![Original Hacker News feed with scores beside the headlines](docs/screenshots/feed-before.png) | ![Redesigned Hacker News front page with a larger lead story and source, points, and comment counts](docs/screenshots/feed-after.png) |
+| <img src="docs/screenshots/feed-before.png" width="280" alt="Original Hacker News feed with scores beside the headlines"> | <img src="docs/screenshots/feed-after.png" width="280" alt="Redesigned Hacker News front page with a larger lead story and source, points, and comment counts"> |
 
 I gave the lead story its own panel and put the source above each headline so I can see where a link goes before opening it. The folded-page app icon uses the same orange and charcoal as the masthead. See the [front page in dark mode](docs/screenshots/feed-dark.png).
 
