@@ -2,41 +2,59 @@
 //  WebView.swift
 //  HackerNews
 //
-//  Created by Stefan Bayne on 11/16/22.
-//
 
-import Foundation
 import SwiftUI
 import WebKit
 
-/*
- Need a struct for the webview.
- UIRepresentable allows us to create a custom view from UI kit.
- 
- */
 struct WebView: UIViewRepresentable {
-    
-    let urlString: String?
-    
-    /*
-     Have to create two delegate(overriden) methods to get rid of erros.
-     
-     The first method just returns the view.
-     */
-    func makeUIView(context: Context) -> WKWebView{
-        return WKWebView()
+    enum LoadState {
+        case loading, loaded, failed
     }
-    
-    /*
-     Method to update ui based on representable view.
-     */
-    func updateUIView(_ uiView: WKWebView, context: Context) {
-        if let safeString = urlString {
-            if let url = URL(string: safeString) {
-                let request = URLRequest(url: url)
-                uiView.load(request)
-            }
+
+    let url: URL
+    @Binding var loadState: LoadState
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(loadState: $loadState)
+    }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let view = WKWebView()
+        view.navigationDelegate = context.coordinator
+        view.allowsBackForwardNavigationGestures = true
+        return view
+    }
+
+    func updateUIView(_ view: WKWebView, context: Context) {
+        guard context.coordinator.requestedURL != url else { return }
+        context.coordinator.requestedURL = url
+        view.load(URLRequest(url: url))
+    }
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        var requestedURL: URL?
+        private var loadState: Binding<LoadState>
+
+        init(loadState: Binding<LoadState>) {
+            self.loadState = loadState
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            loadState.wrappedValue = .loaded
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            showFailure(error)
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+                     withError error: Error) {
+            showFailure(error)
+        }
+
+        private func showFailure(_ error: Error) {
+            guard (error as? URLError)?.code != .cancelled else { return }
+            loadState.wrappedValue = .failed
         }
     }
-    
 }

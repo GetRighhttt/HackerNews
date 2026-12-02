@@ -2,22 +2,46 @@
 //  PostData.swift
 //  HackerNews
 //
-//  Created by Stefan Bayne on 11/16/22.
-//
 
 import Foundation
-// json response models
-struct Results : Decodable {
+
+struct Results: Decodable {
     let hits: [Post]
 }
 
-struct Post: Decodable, Identifiable {
-    // decodable must have ID, but the json response has an ID already. so we return objectID for ID.
-    var id: String {
-        return objectID
-    }
+struct Post: Decodable, Hashable, Identifiable {
     let objectID: String
     let points: Int
     let title: String
-    let url: String? // must be optional or will return an error
+    let url: String?
+    let numComments: Int?
+
+    var id: String { objectID }
+
+    var articleURL: URL? {
+        guard let url, let article = URL(string: url),
+              let host = article.host, !host.isEmpty,
+              article.scheme == "https" || article.scheme == "http"
+        else { return nil }
+        return article
+    }
+
+    var discussionURL: URL {
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = "news.ycombinator.com"
+        components.path = "/item"
+        components.queryItems = [URLQueryItem(name: "id", value: objectID)]
+        return components.url ?? URL(string: "https://news.ycombinator.com")!
+    }
+
+    var source: String {
+        articleURL?.host?.replacingOccurrences(of: "^www\\.", with: "", options: .regularExpression)
+            ?? "Hacker News discussion"
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case objectID, points, title, url
+        case numComments = "num_comments"
+    }
 }

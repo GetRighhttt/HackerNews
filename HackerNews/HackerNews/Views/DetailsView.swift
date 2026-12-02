@@ -2,30 +2,49 @@
 //  DetailsView.swift
 //  HackerNews
 //
-//  Created by Stefan Bayne on 11/16/22.
-//
 
 import SwiftUI
-import WebKit
 
 struct DetailsView: View {
-    // initialize network manager with observed object
-    @ObservedObject var networkManager = NetworkManger()
-    
-    let url: String?
-    
-    var body: some View {
-        ZStack {
-            Color("BrownTint").ignoresSafeArea()
-            WebView(urlString: url) // pass in url from webview struct
-                .cornerRadius(20)
-        }
+    let post: Post
+    var showsDiscussion = false
+    @State private var loadState = WebView.LoadState.loading
+    @State private var attempt = 0
+
+    private var url: URL {
+        showsDiscussion ? post.discussionURL : post.articleURL ?? post.discussionURL
     }
-}
 
-
-struct DetailsView_Previews: PreviewProvider {
-    static var previews: some View {
-        DetailsView(url: "https://www.google.com")
+    var body: some View {
+        WebView(url: url, loadState: $loadState)
+            .id(attempt)
+            .overlay {
+                switch loadState {
+                case .loading:
+                    ProgressView("Loading page")
+                case .loaded:
+                    EmptyView()
+                case .failed:
+                    VStack(spacing: 12) {
+                        Text("Couldn’t load this page.")
+                        Button("Try again") {
+                            loadState = .loading
+                            attempt += 1
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                    .padding(24)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(uiColor: .systemBackground))
+                }
+            }
+            .navigationTitle(showsDiscussion || post.articleURL == nil ? "Discussion" : post.source)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.visible, for: .navigationBar)
+            .toolbar {
+                Link(destination: url) {
+                    Label("Open in browser", systemImage: "safari")
+                }
+            }
     }
 }

@@ -2,49 +2,37 @@
 //  Network.swift
 //  HackerNews
 //
-//  Created by Stefan Bayne on 11/16/22.
-//
 
 import Foundation
-/*
- Observable object is how we past results from list to Views
- */
-class NetworkManger: ObservableObject {
-    
-    /*
-     We use publish to publish post to views.
-     We need the post array to act as the array in the views. That's how we receive the data.
-     We can hear when the contents change every time with @Published.
-     */
-    @Published var posts = [Post]()
-    
-    func fetchData() {
-        
-        if let url = URL(string: "http://hn.algolia.com/api/v1/search?tags=front_page") {// url
-            
-            let session = URLSession(configuration: .default)
-            
-            let task = session.dataTask(with: url) { (data, response, error) in
-                
-                if error == nil { // if no errors, continue
-                    
-                    let decoder = JSONDecoder() // decode data backed from json
-                    
-                    if let safeData = data { // necessary for optional results data
+import Combine
 
-                        do { // try-catch to catch any errors
-                            let results = try decoder.decode(Results.self, from: safeData) // store results in variable
-                            
-                            DispatchQueue.main.async { // must do this when we fetch the data
-                                self.posts = results.hits // sets posts to the results object
-                            }
-                        } catch {
-                            print(error)
-                        }
-                    }
-                }
+@MainActor
+final class NewsFeed: ObservableObject {
+    @Published private(set) var posts: [Post] = []
+    @Published private(set) var isLoading = false
+    @Published private(set) var didFail = false
+    @Published private(set) var hasLoaded = false
+
+    func refresh() async {
+        guard !isLoading else { return }
+        let endpoint = URL(string: "https://hn.algolia.com/api/v1/search?tags=front_page")!
+
+        isLoading = true
+        didFail = false
+        defer { isLoading = false }
+
+        do {
+            let (data, response) = try await URLSession.shared.data(from: endpoint)
+            guard let response = response as? HTTPURLResponse,
+                  (200..<300).contains(response.statusCode) else {
+                throw URLError(.badServerResponse)
             }
-            task.resume() // starts networking tasks.
+            posts = try JSONDecoder().decode(Results.self, from: data).hits
+            hasLoaded = true
+        } catch {
+            if !Task.isCancelled {
+                didFail = true
+            }
         }
     }
 }
