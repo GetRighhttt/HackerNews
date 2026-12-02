@@ -53,6 +53,13 @@ struct ContentView: View {
                     story(post, isLead: post.id == feed.posts.first?.id)
                         .feedRow()
                 }
+
+                if let page = feed.nextPage, !feed.posts.isEmpty {
+                    paginationFooter
+                        .feedRow()
+                        .onAppear { loadNextPageIfNeeded() }
+                        .onChange(of: page) { _ in loadNextPageIfNeeded() }
+                }
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -75,6 +82,26 @@ struct ContentView: View {
             }
         }
         .tint(accent)
+    }
+
+    private var paginationFooter: some View {
+        Group {
+            if feed.isLoadingMore {
+                ProgressView("Loading more stories")
+            } else {
+                Button(feed.didFailLoadingMore ? "Retry loading more stories" : "Load more stories") {
+                    Task { await feed.loadMore() }
+                }
+                .buttonStyle(.bordered)
+                .disabled(feed.isLoading)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+    }
+
+    private func loadNextPageIfNeeded() {
+        Task { await feed.loadMore(automatically: true) }
     }
 
     private var masthead: some View {

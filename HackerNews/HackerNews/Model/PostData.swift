@@ -5,8 +5,14 @@
 
 import Foundation
 
-struct Results: Decodable {
+struct StoryPage: Decodable {
     let hits: [Post]
+    let page: Int
+    let nbPages: Int
+
+    var nextPage: Int? {
+        page + 1 < nbPages ? page + 1 : nil
+    }
 }
 
 struct Post: Decodable, Hashable, Identifiable {
