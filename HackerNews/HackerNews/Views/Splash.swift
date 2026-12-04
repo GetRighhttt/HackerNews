@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Displays the Hacker News mark briefly before opening the feed.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 struct Splash: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme

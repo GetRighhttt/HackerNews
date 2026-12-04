@@ -6,6 +6,9 @@
 import SwiftUI
 
 /// Opens a story or discussion and uses the discussion when the post has no article URL.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 struct DetailsView: View {
     let post: Post
     var showsDiscussion = false

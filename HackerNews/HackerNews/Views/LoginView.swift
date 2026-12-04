@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Displays the sample sign-in form for the local login demo.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 struct LoginView: View {
     
     @StateObject var viewModel = ViewModel()

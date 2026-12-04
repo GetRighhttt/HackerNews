@@ -7,6 +7,9 @@ import Foundation
 import Combine
 
 /// Loads and deduplicates the Algolia front page with separate refresh and pagination state.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 @MainActor
 final class NewsFeed: ObservableObject {
     @Published private(set) var posts: [Post] = []

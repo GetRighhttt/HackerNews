@@ -6,6 +6,9 @@
 import Foundation
 
 /// Decodes one Algolia results page and identifies the next page when available.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 struct StoryPage: Decodable {
     let hits: [Post]
     let page: Int

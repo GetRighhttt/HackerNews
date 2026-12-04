@@ -10,6 +10,9 @@ import SwiftUI
 
 
 /// Drives the login demo with local sample credentials.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 class ViewModel: ObservableObject {
     
     @AppStorage("AUTH_KEY") var authenticated = false {

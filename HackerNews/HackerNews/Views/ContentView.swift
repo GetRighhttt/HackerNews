@@ -6,6 +6,9 @@
 import SwiftUI
 
 /// Shows the front-page feed and routes articles and discussions into the in-app browser.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-16
 struct ContentView: View {
     private enum Destination: Hashable {
         case article(Post)
