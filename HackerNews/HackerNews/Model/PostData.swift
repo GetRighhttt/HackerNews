@@ -5,6 +5,7 @@
 
 import Foundation
 
+/// Decodes one Algolia results page and identifies the next page when available.
 struct StoryPage: Decodable {
     let hits: [Post]
     let page: Int
@@ -15,6 +16,7 @@ struct StoryPage: Decodable {
     }
 }
 
+/// Adapts an Algolia hit to the reader, including its article and discussion destinations.
 struct Post: Decodable, Hashable, Identifiable {
     let objectID: String
     let points: Int

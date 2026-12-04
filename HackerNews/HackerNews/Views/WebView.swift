@@ -6,6 +6,7 @@
 import SwiftUI
 import WebKit
 
+/// Bridges WebKit navigation state to SwiftUI and skips duplicate loads during view updates.
 struct WebView: UIViewRepresentable {
     enum LoadState {
         case loading, loaded, failed

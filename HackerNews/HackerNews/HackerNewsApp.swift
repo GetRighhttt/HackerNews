@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Starts the Hacker News reader from its launch screen.
 @main
 struct HackerNewsApp: App {
     var body: some Scene {

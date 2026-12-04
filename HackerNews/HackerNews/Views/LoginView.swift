@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays the sample sign-in form for the local login demo.
 struct LoginView: View {
     
     @StateObject var viewModel = ViewModel()

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays the Hacker News mark briefly before opening the feed.
 struct Splash: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
