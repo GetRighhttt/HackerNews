@@ -18,7 +18,11 @@ Articles and discussions open in the app with loading and retry states. When a p
 
 ## Run locally
 
-Open `HackerNews/HackerNews.xcodeproj` in Xcode and run the `HackerNews` scheme. The app fetches the public front page from the [Hacker News Search API](https://hn.algolia.com/api).
+Open `HackerNews/HackerNews.xcodeproj` in Xcode and run the `HackerNews` scheme on an iPhone or iPad simulator running iOS 16.1 or later. An internet connection is required; no API key or login is needed. The app fetches the public front page from the [Hacker News Search API](https://hn.algolia.com/api).
+
+## Architecture
+
+`NewsFeed` is the main-actor observable model for the front page. It loads and deduplicates API results, tracks refresh and pagination errors separately, and ignores page results from an earlier refresh. SwiftUI views render those states, and `WebView` loads articles and discussions with WebKit.
 
 ## Original demos
 
