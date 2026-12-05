@@ -12,13 +12,17 @@ I built this project in 2022 to practice SwiftUI lists, networking, and animatio
 | :---: | :---: |
 | <img src="docs/screenshots/feed-before.png" width="280" alt="Original Hacker News feed with scores beside the headlines"> | <img src="docs/screenshots/feed-after.png" width="280" alt="Redesigned Hacker News front page with a larger lead story and source, points, and comment counts"> |
 
-I gave the lead story its own panel and put the source above each headline so I can see where a link goes before opening it. The folded-page app icon uses the same orange and charcoal as the masthead. See the [front page in dark mode](docs/screenshots/feed-dark.png).
+I gave the lead story its own panel and put the source above each headline so I can see where a link goes before opening it. The folded-page app icon uses the same orange and charcoal as the masthead.
 
-Articles and discussions open in the app with loading and retry states. When a post has no external article, its headline opens the discussion too. The reading screen can also open the page in a browser. [Discussion screenshot](docs/screenshots/discussion.png)
+Articles and discussions open in the app with loading and retry states. When a post has no external article, its headline opens the discussion too. The reading screen can also open the page in a browser.
+
+| Dark mode | In-app discussion |
+| :---: | :---: |
+| <img src="docs/screenshots/feed-dark.png" width="260" alt="Hacker News front page in dark mode"> | <img src="docs/screenshots/discussion.png" width="260" alt="Hacker News comments for a story, open inside the app"> |
 
 ## Run locally
 
-Open `HackerNews/HackerNews.xcodeproj` in Xcode and run the `HackerNews` scheme on an iPhone or iPad simulator running iOS 16.1 or later. An internet connection is required; no API key or login is needed. The app fetches the public front page from the [Hacker News Search API](https://hn.algolia.com/api).
+Open `HackerNews/HackerNews.xcodeproj` in Xcode and run the `HackerNews` scheme on an iPhone or iPad simulator running iOS 16.1 or later. You need an internet connection to load the front page, articles, and discussions. The public feed uses the [Hacker News Search API](https://hn.algolia.com/api) without an API key or login.
 
 ## Architecture
 
