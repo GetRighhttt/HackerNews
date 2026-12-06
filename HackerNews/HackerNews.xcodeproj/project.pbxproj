@@ -13,11 +13,22 @@
 		11B0941329255A4B00CCECF4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B0941229255A4B00CCECF4 /* ContentView.swift */; };
 		11B0941529255A4D00CCECF4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 11B0941429255A4D00CCECF4 /* Assets.xcassets */; };
 		11B0941829255A4D00CCECF4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 11B0941729255A4D00CCECF4 /* Preview Assets.xcassets */; };
-		11B0942029255A9E00CCECF4 /* Splash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B0941F29255A9E00CCECF4 /* Splash.swift */; };
+		11B0942029255A9E00CCECF4 /* HackerNewsMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B0941F29255A9E00CCECF4 /* HackerNewsMark.swift */; };
 		11B0942529255D8800CCECF4 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B0942429255D8800CCECF4 /* ViewModel.swift */; };
 		11B0942729255DA100CCECF4 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B0942629255DA100CCECF4 /* LoginView.swift */; };
 		11C35B1A29257AAB001A20C9 /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C35B1929257AAB001A20C9 /* DetailsView.swift */; };
 		11C35B1C29257F48001A20C9 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C35B1B29257F48001A20C9 /* WebView.swift */; };
+		EB1207000000000000000001 /* SavedStories.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000001 /* SavedStories.swift */; };
+		EB1207000000000000000002 /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000002 /* Search.swift */; };
+		EB1207000000000000000003 /* DiscussionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000003 /* DiscussionData.swift */; };
+		EB1207000000000000000004 /* HackerNewsHTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000004 /* HackerNewsHTML.swift */; };
+		EB1207000000000000000005 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000005 /* SavedView.swift */; };
+		EB1207000000000000000006 /* StoryDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000006 /* StoryDestination.swift */; };
+		EB1207000000000000000007 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000007 /* SearchView.swift */; };
+		EB1207000000000000000008 /* DiscussionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000008 /* DiscussionView.swift */; };
+		EB1207000000000000000009 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EB1206000000000000000009 /* LaunchScreen.storyboard */; };
+		EB120700000000000000000A /* DiscussionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB120600000000000000000A /* DiscussionViewModel.swift */; };
+		EB120700000000000000000B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EB120600000000000000000B /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,11 +39,22 @@
 		11B0941229255A4B00CCECF4 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		11B0941429255A4D00CCECF4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		11B0941729255A4D00CCECF4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		11B0941F29255A9E00CCECF4 /* Splash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Splash.swift; sourceTree = "<group>"; };
+		11B0941F29255A9E00CCECF4 /* HackerNewsMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HackerNewsMark.swift; sourceTree = "<group>"; };
 		11B0942429255D8800CCECF4 /* ViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		11B0942629255DA100CCECF4 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		11C35B1929257AAB001A20C9 /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
 		11C35B1B29257F48001A20C9 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		EB1206000000000000000001 /* SavedStories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedStories.swift; sourceTree = "<group>"; };
+		EB1206000000000000000002 /* Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
+		EB1206000000000000000003 /* DiscussionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscussionData.swift; sourceTree = "<group>"; };
+		EB1206000000000000000004 /* HackerNewsHTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HackerNewsHTML.swift; sourceTree = "<group>"; };
+		EB1206000000000000000005 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
+		EB1206000000000000000006 /* StoryDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryDestination.swift; sourceTree = "<group>"; };
+		EB1206000000000000000007 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		EB1206000000000000000008 /* DiscussionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscussionView.swift; sourceTree = "<group>"; };
+		EB1206000000000000000009 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		EB120600000000000000000A /* DiscussionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscussionViewModel.swift; sourceTree = "<group>"; };
+		EB120600000000000000000B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +73,11 @@
 			children = (
 				1163276B292569230064859E /* Network.swift */,
 				1163276D29256C270064859E /* PostData.swift */,
+				EB1206000000000000000001 /* SavedStories.swift */,
+				EB1206000000000000000002 /* Search.swift */,
+				EB1206000000000000000003 /* DiscussionData.swift */,
+				EB1206000000000000000004 /* HackerNewsHTML.swift */,
+				EB120600000000000000000A /* DiscussionViewModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -80,6 +107,8 @@
 				11B0941029255A4B00CCECF4 /* HackerNewsApp.swift */,
 				11B0941429255A4D00CCECF4 /* Assets.xcassets */,
 				11B0941629255A4D00CCECF4 /* Preview Content */,
+				EB1206000000000000000009 /* LaunchScreen.storyboard */,
+				EB120600000000000000000B /* PrivacyInfo.xcprivacy */,
 			);
 			path = HackerNews;
 			sourceTree = "<group>";
@@ -96,10 +125,14 @@
 			isa = PBXGroup;
 			children = (
 				11B0941229255A4B00CCECF4 /* ContentView.swift */,
-				11B0941F29255A9E00CCECF4 /* Splash.swift */,
+				11B0941F29255A9E00CCECF4 /* HackerNewsMark.swift */,
 				11B0942629255DA100CCECF4 /* LoginView.swift */,
 				11C35B1929257AAB001A20C9 /* DetailsView.swift */,
 				11C35B1B29257F48001A20C9 /* WebView.swift */,
+				EB1206000000000000000005 /* SavedView.swift */,
+				EB1206000000000000000006 /* StoryDestination.swift */,
+				EB1206000000000000000007 /* SearchView.swift */,
+				EB1206000000000000000008 /* DiscussionView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -170,6 +203,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EB1207000000000000000009 /* LaunchScreen.storyboard in Resources */,
+				EB120700000000000000000B /* PrivacyInfo.xcprivacy in Resources */,
 				11B0941829255A4D00CCECF4 /* Preview Assets.xcassets in Resources */,
 				11B0941529255A4D00CCECF4 /* Assets.xcassets in Resources */,
 			);
@@ -182,8 +217,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EB1207000000000000000001 /* SavedStories.swift in Sources */,
+				EB1207000000000000000002 /* Search.swift in Sources */,
+				EB1207000000000000000003 /* DiscussionData.swift in Sources */,
+				EB1207000000000000000004 /* HackerNewsHTML.swift in Sources */,
+				EB1207000000000000000005 /* SavedView.swift in Sources */,
+				EB1207000000000000000006 /* StoryDestination.swift in Sources */,
+				EB1207000000000000000007 /* SearchView.swift in Sources */,
+				EB1207000000000000000008 /* DiscussionView.swift in Sources */,
+				EB120700000000000000000A /* DiscussionViewModel.swift in Sources */,
 				11B0941329255A4B00CCECF4 /* ContentView.swift in Sources */,
-				11B0942029255A9E00CCECF4 /* Splash.swift in Sources */,
+				11B0942029255A9E00CCECF4 /* HackerNewsMark.swift in Sources */,
 				1163276C292569230064859E /* Network.swift in Sources */,
 				11B0942529255D8800CCECF4 /* ViewModel.swift in Sources */,
 				11B0942729255DA100CCECF4 /* LoginView.swift in Sources */,
@@ -324,7 +368,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -353,7 +397,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (

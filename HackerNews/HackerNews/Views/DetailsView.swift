@@ -5,34 +5,36 @@
 
 import SwiftUI
 
-/// Opens a story or discussion and uses the discussion when the post has no article URL.
+/// Displays a publisher page and keeps the browser and retry actions in sync with it.
 ///
 /// - Author: Stefan Bayne
 /// - Since: 2022-11-16
 struct DetailsView: View {
     let post: Post
-    var showsDiscussion = false
     @State private var loadState = WebView.LoadState.loading
+    @State private var currentPageURL: URL?
+    @State private var retryURL: URL?
     @State private var attempt = 0
 
     private var url: URL {
-        showsDiscussion ? post.discussionURL : post.articleURL ?? post.discussionURL
+        post.articleURL ?? post.discussionURL
     }
 
     var body: some View {
-        WebView(url: url, loadState: $loadState)
-            .id(attempt)
+        WebView(url: retryURL ?? url, attempt: attempt, loadState: $loadState,
+                currentPageURL: $currentPageURL)
             .overlay {
                 switch loadState {
                 case .loading:
                     ProgressView("Loading page")
                 case .loaded:
                     EmptyView()
-                case .failed:
+                case .failed(let failedURL):
                     VStack(spacing: 12) {
                         Text("Couldn’t load this page.")
                         Button("Try again") {
                             loadState = .loading
+                            retryURL = failedURL
                             attempt += 1
                         }
                         .buttonStyle(.bordered)
@@ -42,11 +44,13 @@ struct DetailsView: View {
                     .background(Color(uiColor: .systemBackground))
                 }
             }
-            .navigationTitle(showsDiscussion || post.articleURL == nil ? "Discussion" : post.source)
+            .navigationTitle(post.source)
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(false)
             .toolbar(.visible, for: .navigationBar)
             .toolbar {
-                Link(destination: url) {
+                SavedStoryButton(post: post)
+                Link(destination: currentPageURL ?? url) {
                     Label("Open in browser", systemImage: "safari")
                 }
             }
