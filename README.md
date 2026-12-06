@@ -1,5 +1,7 @@
 # Hacker News
 
+![Hacker News artwork with an orange paper airplane on ivory newsprint](docs/readme-header.jpg)
+
 <img src="HackerNews/HackerNews/Assets.xcassets/AppIcon.appiconset/HackerNewsIcon.png" width="96" height="96" alt="Hacker News app icon, an orange folded page on a charcoal background">
 
 A SwiftUI reader for the public Hacker News front page. Scroll to load more stories or pull down to refresh. Tap a headline to read the article or its comment count to open the discussion.
