@@ -2,6 +2,13 @@
 //  DetailsView.swift
 //  HackerNews
 //
+//  Created by Stefan Bayne on 11/16/22.
+//
+
+//
+//  DetailsView.swift
+//  HackerNews
+//
 
 import SwiftUI
 

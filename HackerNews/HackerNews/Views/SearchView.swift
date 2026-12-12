@@ -2,6 +2,13 @@
 //  SearchView.swift
 //  HackerNews
 //
+//  Created by Stefan Bayne on 12/6/26.
+//
+
+//
+//  SearchView.swift
+//  HackerNews
+//
 
 import SwiftUI
 

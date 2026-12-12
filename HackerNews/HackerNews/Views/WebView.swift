@@ -2,6 +2,13 @@
 //  WebView.swift
 //  HackerNews
 //
+//  Created by Stefan Bayne on 11/16/22.
+//
+
+//
+//  WebView.swift
+//  HackerNews
+//
 
 import SwiftUI
 import WebKit

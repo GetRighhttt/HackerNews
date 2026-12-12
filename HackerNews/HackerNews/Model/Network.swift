@@ -2,6 +2,13 @@
 //  Network.swift
 //  HackerNews
 //
+//  Created by Stefan Bayne on 11/16/22.
+//
+
+//
+//  Network.swift
+//  HackerNews
+//
 
 import Combine
 import Foundation

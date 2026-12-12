@@ -2,6 +2,13 @@
 //  Search.swift
 //  HackerNews
 //
+//  Created by Stefan Bayne on 12/6/26.
+//
+
+//
+//  Search.swift
+//  HackerNews
+//
 
 import Combine
 import Foundation
